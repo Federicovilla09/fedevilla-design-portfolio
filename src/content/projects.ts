@@ -1,20 +1,27 @@
-/** Un grupo de etiquetas del caso: "Rol", "Plataforma", "Stack"… */
-export type TagGroupData = {
-  label: string;
-  items: string[];
-};
-
 /** Captura de una pantalla real que se muestra dentro de un Mockup */
 export type Screen = {
   src: string;
   alt: string;
 };
 
-/** Un par de capturas (escritorio + celular) y la URL de la barra del navegador */
-export type MockupSet = {
-  url: string;
-  desktop: Screen;
-  mobile: Screen;
+/** Una captura con su epígrafe (el texto chico de abajo) */
+export type CaptionedScreen = Screen & {
+  caption: string;
+  desktopOnly?: boolean; // true = en el celular no se muestra
+};
+
+/** Una tarjeta de servicio: qué hice, con una lista de entregables */
+export type ServiceData = {
+  title: string;
+  description: string;
+  items: string[];
+  illustration?: string; // ruta a un SVG decorativo
+};
+
+/** Un video de la app: la imagen de portada y (cuando esté) el archivo de video */
+export type VideoSource = {
+  poster: string; // imagen que se ve mientras carga, o mientras no hay video
+  src?: string; // el .mp4 (opcional: si no está, se muestra solo la portada)
 };
 
 /** Una cita con su fuente */
@@ -35,22 +42,38 @@ export type StepData = {
   description: string;
 };
 
-/** Una fila de la tabla antes / ahora */
-export type BeforeAfterData = {
-  task: string;
-  before: string;
-  after: string;
-};
-
 /** Contenido del caso de estudio. Lo vamos completando sección por sección. */
 export type CaseStudy = {
-  kind: string; // "Caso de estudio · producto end to end"
-  version: string; // "v1.0"
-  date: string; // "Sept. 2026"
-  tagline: string; // "De un PDF a una app propia."
-  summary: string;
-  tags: TagGroupData[];
-  hero: MockupSet;
+  result: {
+    status: string; // "En vivo"
+    summary: string;
+    liveUrl: string;
+    liveNote: string;
+    video: {
+      label: string;
+      alt: string;
+      desktop: VideoSource;
+      mobile: VideoSource;
+    };
+  };
+  compare: {
+    label: string;
+    title: string;
+    hint: string;
+    before: { label: string; file: string };
+    after: { label: string; screen: Screen };
+  };
+  changes: {
+    label: string;
+    title: string;
+    items: StepData[];
+    quote: QuoteData;
+  };
+  process: {
+    label: string;
+    title: string;
+    intro: string;
+  };
   story: {
     label: string;
     title: string;
@@ -80,11 +103,32 @@ export type CaseStudy = {
     intro: string;
     principles: StepData[];
   };
-  library: {
+  gallery: {
     label: string;
     title: string;
-    rows: BeforeAfterData[];
-    screens: MockupSet;
+    phone: Screen; // el celular grande de la izquierda
+    panel: { url: string; screen: Screen; caption: string }; // el panel de escritorio
+    screens: CaptionedScreen[]; // los celulares chicos de abajo
+  };
+  craft: {
+    label: string;
+    title: string;
+    intro: string;
+    services: ServiceData[];
+  };
+  quality: {
+    label: string;
+    title: string;
+    scoresLabel: string;
+    scores: StatData[];
+    adjustmentsLabel: string;
+    adjustments: StepData[];
+  };
+  forReaders: {
+    label: string;
+    title: string;
+    features: StepData[];
+    screens: Screen[];
   };
 };
 
@@ -109,31 +153,62 @@ export const projects: Project[] = [
     color: "suave",
     cover: "/images/projects/letrita/cover.png",
     caseStudy: {
-      kind: "Caso de estudio · producto end to end",
-      version: "v1.0",
-      date: "Sept. 2026",
-      tagline: "De un PDF a una app propia.",
-      summary:
-        "La historia de una biblioteca personal que se alquila por WhatsApp, y de cómo dejó de depender de un PDF.",
-      tags: [
-        {
-          label: "Rol",
-          items: ["Investigación", "Diseño UX/UI", "Desarrollo"],
+      result: {
+        status: "En vivo",
+        summary:
+          "Una app para gestionar una biblioteca de alquiler y compartir su catálogo con un link.",
+        liveUrl: "https://alquiler-de-libros.vercel.app/catalogo",
+        liveNote:
+          "El catálogo es real: explorá todo lo que quieras, pero no envíes mensajes por WhatsApp.",
+        video: {
+          label: "Video próximamente · la app en uso",
+          alt: "La app de la biblioteca en uso: catálogo con recomendados, filtros y recién llegados.",
+          desktop: { poster: "/images/projects/letrita/catalogo-escritorio.webp" },
+          mobile: { poster: "/images/projects/letrita/catalogo-mobile.webp" },
         },
-        { label: "Plataforma", items: ["Web app", "Mobile first"] },
-        { label: "Stack", items: ["Figma", "React", "Supabase", "Vercel"] },
-      ],
-      hero: {
-        url: "alquiler-de-libros.vercel.app/catalogo",
-        desktop: {
-          src: "/images/projects/letrita/catalogo-escritorio.webp",
-          alt: "Catálogo en escritorio: recomendados, filtros por género y recién llegados.",
+      }, // ← acá termina result
+      compare: {
+        label: "Antes y después",
+        title: "Del PDF al link.",
+        hint: "Arrastrá el divisor para comparar.",
+        before: { label: "Antes", file: "catalogo-libros.pdf · 17 páginas" },
+        after: {
+          label: "Después",
+          screen: {
+            src: "/images/projects/letrita/catalogo-mobile.webp",
+            alt: "El catálogo en el celular, con buscador, recomendados y filtros.",
+          },
         },
-        mobile: {
-          src: "/images/projects/letrita/catalogo-mobile.webp",
-          alt: "Catálogo en el celular: buscador, libro recomendado y recién llegados.",
+      }, // ← acá termina compare
+      changes: {
+        label: "Qué cambió",
+        title: "Lo que cambió en su día a día.",
+        items: [
+          {
+            title: "Un link en lugar de un PDF",
+            description: "El catálogo se comparte por WhatsApp o Instagram y siempre está al día.",
+          },
+          {
+            title: "Saber qué está disponible",
+            description: "Cada libro muestra su estado, y las lectoras ya no tienen que preguntar.",
+          },
+          {
+            title: "Devoluciones que no se olvidan",
+            description: "La app avisa qué vence hoy y qué se atrasó.",
+          },
+        ],
+        // Provisorio: reemplazar por la frase real de la clienta
+        quote: {
+          text: "[Testimonio de la clienta: una o dos frases sobre cómo le cambió el día a día]",
+          caption: "Dueña de la biblioteca",
         },
-      }, // ← acá termina hero
+      }, // ← acá termina changes
+      process: {
+        label: "Para quienes quieren ver cómo trabajo",
+        title: "El proceso completo",
+        intro:
+          "De la investigación al producto en producción: decisiones, sistema de diseño y calidad.",
+      }, // ← acá termina process
       story: {
         label: "01 · La historia",
         title: "Cada libro, una lectura compartida.",
@@ -206,48 +281,133 @@ export const projects: Project[] = [
           },
         ],
       }, // ← acá termina learnings
-      library: {
-        label: "05 · Para la biblioteca",
-        title: "Menos tiempo administrando, más tiempo para recomendar.",
-        rows: [
+      gallery: {
+        label: "05 · La solución",
+        title: "Así se usa, día a día.",
+        phone: {
+          src: "/images/projects/letrita/catalogo-mobile.webp",
+          alt: "Catálogo en el celular: buscador, libro recomendado, filtros por género y recién llegados.",
+        },
+        panel: {
+          url: "alquiler-de-libros.vercel.app",
+          screen: {
+            src: "/images/projects/letrita/gestion-escritorio.webp",
+            alt: "Panel de la dueña: alertas de atrasos, vencimientos y reservas, buscador y libros con su estado.",
+          },
+          caption: "Panel de gestión · biblioteca, alquileres y vencimientos del día",
+        },
+        screens: [
           {
-            task: "Sumar un libro nuevo",
-            before: "Rehacer el PDF y reenviarlo a todas.",
-            after: "Subir la portada y completar un formulario.",
+            src: "/images/projects/letrita/catalogo-filtrado-mobile.webp",
+            alt: "Catálogo filtrado por Romance y el tropo Slow Burn, con tres resultados.",
+            caption: "Filtros por género",
           },
           {
-            task: "Saber qué está libre",
-            before: "Revisar fichas de papel.",
-            after: "Lo ve en su biblioteca, ejemplar por ejemplar.",
+            src: "/images/projects/letrita/recien-llegados-mobile.webp",
+            alt: "Recién llegados: los cuatro últimos libros que sumó la biblioteca.",
+            caption: "Recién llegados",
+            desktopOnly: true,
           },
           {
-            task: "Acordarse de las devoluciones",
-            before: "Llevar la cuenta sola.",
-            after: "“Para hoy” muestra qué vence y qué se atrasó.",
-          },
-          {
-            task: "Mostrar su biblioteca",
-            before: "Un archivo que muchas no abrían.",
-            after: "Un link para compartir en WhatsApp o Instagram.",
-          },
-          {
-            task: "Libro prestado",
-            before: "Una lista de espera de memoria.",
-            after: "El pedido de aviso le llega por WhatsApp.",
+            src: "/images/projects/letrita/seguimiento-mobile.webp",
+            alt: "Seguimiento: préstamos atrasados, que vencen hoy, reservas y al día.",
+            caption: "Seguimiento",
           },
         ],
-        screens: {
-          url: "alquiler-de-libros.vercel.app",
-          desktop: {
-            src: "/images/projects/letrita/gestion-escritorio.webp",
-            alt: "Biblioteca de la dueña: alertas de atrasos, vencimientos y reservas, buscador y libros con su estado.",
+      }, // ← acá termina gallery
+      craft: {
+        label: "06 · Cómo lo hice realidad",
+        title: "De la investigación a una app en producción.",
+        intro:
+          "Diseñé y construí el producto completo: las dos experiencias, un sistema de diseño propio y la app que hoy está en uso.",
+        services: [
+          {
+            title: "Diseño",
+            description:
+              "La gestión de la biblioteca y el catálogo de las clientas, de los flujos a cada pantalla.",
+            items: ["Investigación y journey", "Flujos y prototipos", "30+ pantallas"],
+            illustration: "/images/projects/letrita/ilustracion-diseno.svg",
           },
-          mobile: {
-            src: "/images/projects/letrita/seguimiento-mobile.webp",
-            alt: "Seguimiento en el celular: préstamos atrasados, que vencen hoy, reservas y al día.",
+          {
+            title: "Sistema de diseño",
+            description:
+              "Una librería con los mismos nombres en Figma y en código, y reglas de accesibilidad.",
+            items: ["77 colores", "37 componentes", "28 íconos · handoff documentado"],
+            illustration: "/images/projects/letrita/ilustracion-sistema.svg",
           },
-        },
-      }, // ← acá termina library
+          {
+            title: "App en producción",
+            description:
+              "Login privado, datos en la nube, catálogo público y app instalable en el celular.",
+            items: ["React · Supabase", "Deploy en Vercel", "App instalable"],
+            illustration: "/images/projects/letrita/ilustracion-app.svg",
+          },
+        ],
+      }, // ← acá termina craft
+      quality: {
+        label: "07 · Calidad",
+        title: "Una auditoría para un buen producto.",
+        scoresLabel: "Auditoría Lighthouse del catálogo",
+        scores: [
+          { value: "100", description: "Accesibilidad" },
+          { value: "100", description: "Buenas prácticas" },
+          { value: "100", description: "SEO" },
+          { value: "80", description: "Rendimiento" },
+        ],
+        adjustmentsLabel: "Ajustes que surgieron en el camino",
+        adjustments: [
+          {
+            title: "Más simple",
+            description: "Las condiciones del ejemplar pasaron de cinco a tres.",
+          },
+          {
+            title: "Más claro",
+            description:
+              "Una sola lista de géneros; el catálogo muestra solo los que tienen libros.",
+          },
+          {
+            title: "Más legible",
+            description: "Los textos chicos ganaron contraste, hasta 100 en accesibilidad.",
+          },
+          {
+            title: "A su medida",
+            description: "Las pantallas se adaptan al ancho real de su celular.",
+          },
+        ],
+      }, // ← acá termina quality
+      forReaders: {
+        label: "06 · Para las lectoras",
+        title: "Elegir la próxima lectura, sin descargar nada.",
+        features: [
+          {
+            title: "Explorar desde el link",
+            description: "El catálogo se abre en el celular al instante, sin archivos ni descargas.",
+          },
+          {
+            title: "Encontrar por lo que importa",
+            description:
+              "Por género y por tropo, que es como ellas eligen. Y con la sinopsis que faltaba.",
+          },
+          {
+            title: "Saber antes de preguntar",
+            description: "Cada libro muestra si está disponible, y cada saga, qué tomos hay.",
+          },
+          {
+            title: "Escribir en un toque",
+            description: "Para pedirlo, pedir aviso cuando vuelva o pedir uno que no está.",
+          },
+        ],
+        screens: [
+          {
+            src: "/images/projects/letrita/catalogo-filtrado-mobile.webp",
+            alt: "Catálogo filtrado por Romance y el tropo Slow Burn, con tres resultados.",
+          },
+          {
+            src: "/images/projects/letrita/recien-llegados-mobile.webp",
+            alt: "Recién llegados: los cuatro últimos libros que sumó la biblioteca.",
+          },
+        ],
+      }, // ← acá termina forReaders
     },
   },
   {
