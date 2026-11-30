@@ -28,3 +28,9 @@
   border-color: var(--acento-decorativo); /* terracota */
   color: var(--acento-texto); /* terracota oscuro, para que el texto se lea bien */
 }
+
+/* Chip activo que además se puede tocar (filtro elegido): no cambia el borde al pasar el mouse */
+.active.link:hover {
+  border-color: var(--accion-primaria);
+  color: var(--accion-sobre-primaria);
+}
