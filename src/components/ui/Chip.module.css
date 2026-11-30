@@ -21,9 +21,10 @@
 
 /* Chip que es un link */
 .link {
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .link:hover {
-  border-color: var(--texto-primario);
+  border-color: var(--acento-decorativo); /* terracota */
+  color: var(--acento-texto); /* terracota oscuro, para que el texto se lea bien */
 }

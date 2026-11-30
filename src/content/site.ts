@@ -14,8 +14,8 @@ export const FOOTER_NAV: SiteLink[] = [
 
 export const SOCIAL_LINKS: SiteLink[] = [
   { label: "Instagram", href: "https://www.instagram.com/fedevilla.design" },
-  { label: "LinkedIn", href: "" }, // pendiente
-  { label: "Email", href: "" }, // pendiente: "mailto:tu@email.com"
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/federico-villanueva-/" },
+  { label: "Email", href: "mailto:villanuevarubenf@gmail.com" },
 ];
 
 export const COPYRIGHT_YEAR = 2026;
