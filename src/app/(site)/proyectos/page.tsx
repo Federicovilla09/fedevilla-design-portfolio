@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ContactCTA from "@/components/layout/ContactCTA";
 import PageHeader from "@/components/layout/PageHeader";
 import ProjectBrowser from "@/components/projects/ProjectBrowser";
 import ProjectStats from "@/components/projects/ProjectStats";
@@ -20,6 +21,12 @@ export default function ProjectsPage() {
         <ProjectStats />
       </PageHeader>
       <ProjectBrowser />
+      <ContactCTA
+        layout="split"
+        title="¿Tu proyecto puede ser el próximo?"
+        text="Contame la idea y vemos cómo llevarla a producto."
+        cta="Escribime"
+      />
     </main>
   );
 }

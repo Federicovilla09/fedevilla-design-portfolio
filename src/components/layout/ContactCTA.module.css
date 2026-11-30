@@ -1,4 +1,4 @@
-/* ---------- Mobile: alineado a la izquierda, botón a todo el ancho ---------- */
+/* ---------- Mobile (las dos variantes): a la izquierda, botón a todo el ancho ---------- */
 .section {
   padding: 56px var(--margen-pagina);
 }
@@ -10,7 +10,16 @@
   margin-inline: auto;
 }
 
-/* De 32 px (en 390) a 112 px (en 1440), escalando en el medio */
+.text {
+  display: grid;
+  gap: var(--espacio-20);
+}
+
+.split .text {
+  gap: var(--espacio-12);
+}
+
+/* Título grande de la variante centrada: de 32 px (en 390) a 112 px (en 1440) */
 .title {
   font-size: clamp(32px, 2.29px + 7.62vw, 112px);
   line-height: 1.05;
@@ -22,24 +31,37 @@
   width: 100%;
 }
 
-/* ---------- Escritorio: todo centrado ---------- */
+/* ---------- Escritorio ---------- */
 @media (min-width: 1024px) {
-  .section {
+  .action > * {
+    width: auto;
+  }
+
+  /* Variante centrada */
+  .center {
     padding-block: var(--espacio-96);
   }
 
-  .inner {
+  .center .inner,
+  .center .text {
     justify-items: center;
     gap: var(--espacio-24);
     text-align: center;
   }
 
-  .title {
+  .center .title {
     line-height: 1;
     letter-spacing: -0.04em;
   }
 
-  .action > * {
-    width: auto;
+  /* Variante dividida: texto a la izquierda, botón a la derecha */
+  .split {
+    padding-block: 112px;
+  }
+
+  .split .inner {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--espacio-48);
   }
 }
