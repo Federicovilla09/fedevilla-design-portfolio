@@ -10,7 +10,6 @@ import CaseStory from "@/components/case/CaseStory";
 import CaseTabs from "@/components/case/CaseTabs";
 import ResultHero from "@/components/case/ResultHero";
 import ContactCTA from "@/components/layout/ContactCTA";
-import Footer from "@/components/layout/Footer";
 import ProcessIntro from "@/components/case/ProcessIntro";
 import { getProject, projects } from "@/content/projects";
 import CaseGallery from "@/components/case/CaseGallery";
@@ -35,35 +34,32 @@ export default async function CasePage({ params }: PageProps<"/proyectos/[slug]"
   const next = projects.find((p) => p.caseStudy && p.slug !== project.slug);
 
   return (
-    <>
-      <main>
-        <CaseTabs
-          number={project.number}
-          name={project.name}
-          next={next ? { slug: next.slug, name: next.name } : undefined}
-          resultado={
-            <>
-              <ResultHero name={project.name} result={caseStudy.result} />
-              <CaseCompare compare={caseStudy.compare} />
-              <CaseChanges changes={caseStudy.changes} />
-            </>
-          }
-          proceso={
-            <>
-              <ProcessIntro process={caseStudy.process} />
-              <CaseStory story={caseStudy.story} />
-              <CasePain pain={caseStudy.pain} />
-              <CaseReaders readers={caseStudy.readers} />
-              <CaseLearnings learnings={caseStudy.learnings} />
-              <CaseGallery gallery={caseStudy.gallery} />
-              <CaseCraft craft={caseStudy.craft} />
-              <CaseQuality quality={caseStudy.quality} />
-            </>
-          }
-        />
-        <ContactCTA />
-      </main>
-      <Footer />
-    </>
+    <main>
+      <CaseTabs
+        number={project.number}
+        name={project.name}
+        next={next ? { slug: next.slug, name: next.name } : undefined}
+        resultado={
+          <>
+            <ResultHero name={project.name} result={caseStudy.result} />
+            <CaseCompare compare={caseStudy.compare} />
+            <CaseChanges changes={caseStudy.changes} />
+          </>
+        }
+        proceso={
+          <>
+            <ProcessIntro process={caseStudy.process} />
+            <CaseStory story={caseStudy.story} />
+            <CasePain pain={caseStudy.pain} />
+            <CaseReaders readers={caseStudy.readers} />
+            <CaseLearnings learnings={caseStudy.learnings} />
+            <CaseGallery gallery={caseStudy.gallery} />
+            <CaseCraft craft={caseStudy.craft} />
+            <CaseQuality quality={caseStudy.quality} />
+          </>
+        }
+      />
+      <ContactCTA />
+    </main>
   );
 }
