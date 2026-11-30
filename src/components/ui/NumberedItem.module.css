@@ -11,6 +11,6 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--acento-decorativo);
-  color: var(--acento-texto);
+  background: var(--accion-primaria); /* carbón */
+  color: var(--accion-sobre-primaria); /* cálido */
 }
