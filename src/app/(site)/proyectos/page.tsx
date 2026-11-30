@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import ProjectBrowser from "@/components/projects/ProjectBrowser";
 import ProjectStats from "@/components/projects/ProjectStats";
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function ProjectsPage() {
       >
         <ProjectStats />
       </PageHeader>
+      <ProjectBrowser />
     </main>
   );
 }

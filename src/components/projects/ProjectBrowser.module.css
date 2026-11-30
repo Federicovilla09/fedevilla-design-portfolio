@@ -1,0 +1,51 @@
+/* ---------- Mobile: una carpeta abajo de la otra ---------- */
+.section {
+  padding: 0 var(--margen-pagina) 56px;
+}
+
+.inner {
+  display: grid;
+  gap: 64px; /* entre los filtros y las carpetas: la portada asoma por arriba */
+  max-width: var(--contenido-max);
+  margin-inline: auto;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+}
+
+.grid {
+  display: grid;
+  gap: 56px;
+  list-style: none;
+}
+
+/* ---------- Tablet: de a 2 ---------- */
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 64px 40px;
+  }
+}
+
+/* ---------- Escritorio: de a 3 ---------- */
+@media (min-width: 1024px) {
+  .section {
+    padding-bottom: 96px;
+  }
+
+  .inner {
+    gap: 160px;
+  }
+
+  .filters {
+    gap: 10px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 80px 40px;
+  }
+}

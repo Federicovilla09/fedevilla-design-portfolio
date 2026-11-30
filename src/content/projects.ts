@@ -140,6 +140,7 @@ export type Project = {
   status: "En producción" | "En curso" | "2026";
   color: "suave" | "carbon" | "terracota";
   cover?: string;
+  tags: string[]; // para los filtros de la página Proyectos
   caseStudy?: CaseStudy; // opcional: no todos los proyectos tienen caso todavía
 };
 
@@ -152,6 +153,7 @@ export const projects: Project[] = [
     status: "En producción",
     color: "suave",
     cover: "/images/projects/letrita/cover.png",
+    tags: ["UX/UI", "Desarrollo"],
     caseStudy: {
       result: {
         status: "En vivo",
@@ -417,6 +419,7 @@ export const projects: Project[] = [
     meta: "UX/UI · En curso",
     status: "En curso",
     color: "carbon",
+    tags: ["UX/UI", "En curso"],
   },
   {
     slug: "fedevilla-design",
@@ -425,8 +428,12 @@ export const projects: Project[] = [
     meta: "Identidad · Instagram",
     status: "2026",
     color: "terracota",
+    tags: ["Identidad"],
   },
 ];
+
+/** Los filtros de la página Proyectos, en el orden en que se muestran */
+export const PROJECT_FILTERS = ["Todos", "UX/UI", "Desarrollo", "Identidad", "En curso"];
 
 /** Busca un proyecto por su slug (la parte final de la URL). */
 export function getProject(slug: string) {
