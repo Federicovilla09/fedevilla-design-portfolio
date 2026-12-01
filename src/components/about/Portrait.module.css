@@ -1,0 +1,62 @@
+.portrait {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 350 / 400;
+  border-radius: var(--radio-xl);
+  background: var(--color-carbon);
+}
+
+/* Un resplandor terracota detrás de la persona */
+.halo {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 21%;
+  bottom: 4%;
+  border-radius: 50%;
+  background: var(--color-terracota);
+  opacity: 0.8;
+  filter: blur(60px);
+}
+
+/* La foto (PNG sin fondo) apoyada abajo */
+.photo {
+  object-fit: contain;
+  object-position: bottom;
+}
+
+/* ---------- Silueta provisoria ---------- */
+.silhouette {
+  position: absolute;
+  inset: 21% 17% 0 17%;
+}
+
+.head {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 37.5%;
+  aspect-ratio: 120 / 140;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-calido);
+}
+
+.body {
+  position: absolute;
+  inset: 33% 0 0 0;
+  border-radius: 999px 999px 0 0;
+  background: var(--color-calido);
+}
+
+@media (min-width: 1024px) {
+  .portrait {
+    aspect-ratio: auto;
+    height: 620px;
+  }
+
+  .halo {
+    filter: blur(100px);
+  }
+}

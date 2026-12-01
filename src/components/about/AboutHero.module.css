@@ -1,0 +1,37 @@
+/* ---------- Mobile: texto arriba, retrato abajo ---------- */
+.hero {
+  padding: var(--espacio-40) var(--margen-pagina);
+}
+
+.columns {
+  display: grid;
+  gap: 28px;
+  max-width: var(--contenido-max);
+  margin-inline: auto;
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: var(--espacio-16);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+/* ---------- Escritorio: texto | retrato ---------- */
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: var(--espacio-96);
+  }
+
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espacio-96);
+  }
+}
